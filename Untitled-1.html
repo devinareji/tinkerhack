@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>GlowSkin</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f7fff9;
+            text-align: center;
+        }
+
+        header {
+            background: #2ecc71;
+            color: white;
+            padding: 20px;
+        }
+
+        nav button {
+            margin: 10px;
+            padding: 12px 20px;
+            border: none;
+            background: #27ae60;
+            color: white;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        nav button:hover {
+            background: #1e8449;
+        }
+
+        section {
+            display: none;
+            padding: 30px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        input[type=file] {
+            margin: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 15px auto;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+
+    <header>
+        <h1>GlowSkin 🌿</h1>
+        <p>Know what goes on your skin</p>
+    </header>
+
+    <nav>
+        <button onclick="show('search')">Search Ingredient</button>
+        <button onclick="show('browse')">Browse Ingredients</button>
+        <button onclick="show('avoid')">Ingredients to Avoid</button>
+        <button onclick="show('safe')">Safe Ingredients</button>
+    </nav>
+
+    <!-- SEARCH SECTION -->
+    <section id="search" class="active">
+        <h2>Upload Product Image</h2>
+        <input type="file" accept="image/*" onchange="preview(event)">
+        <br>
+        <img id="previewImg" width="200">
+        <p id="result"></p>
+    </section>
+
+    <!-- BROWSE -->
+    <section id="browse">
+        <h2>Browse Ingredients</h2>
+
+        <div class="card">Niacinamide – Brightens skin</div>
+        <div class="card">Hyaluronic Acid – Hydrates</div>
+        <div class="card">Vitamin C – Improves glow</div>
+
+    </section>
+
+    <!-- AVOID -->
+    <section id="avoid">
+        <h2>Ingredients to Avoid</h2>
+
+        <div class="card">Parabens – Possible hormone disruption</div>
+        <div class="card">Sulfates – Can irritate skin</div>
+        <div class="card">Artificial Fragrance – May cause allergy</div>
+
+    </section>
+
+    <!-- SAFE -->
+    <section id="safe">
+        <h2>Safe Ingredients</h2>
+
+        <div class="card">Aloe Vera – Soothing</div>
+        <div class="card">Green Tea Extract – Anti-oxidant</div>
+        <div class="card">Centella Asiatica – Skin repair</div>
+
+    </section>
+
+    <script>
+        function show(sectionId) {
+            document.querySelectorAll("section").forEach(sec => {
+                sec.classList.remove("active");
+            });
+            document.getElementById(sectionId).classList.add("active");
+        }
+
+        function preview(event) {
+            let img = document.getElementById("previewImg");
+            img.src = URL.createObjectURL(event.target.files[0]);
+
+            document.getElementById("result").innerText =
+                "Image uploaded! (Ingredient scanning feature can be added later with AI API)";
+        }
+    </script>
+    <title>GlowSkin Ingredient Search</title>
+
+    <style>
+         {
+            font-family: Arial;
+            background: #f4fff8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        input {
+            padding: 12px;
+            width: 250px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            background: #27ae60;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .card {
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    </head>
+
+
+    <h1>🔎 Search Ingredient</h1>
+
+    <input type="text" id="searchBox" placeholder="Enter ingredient name">
+    <button onclick="searchIngredient()">Search</button>
+
+    <div id="result"></div>
+
+    <script>
+
+        const database = {
+            "niacinamide": {
+                desc: "Vitamin B3 derivative used in skincare",
+                benefits: "Brightens skin, reduces pores",
+                side: "Mild irritation in sensitive skin",
+                children: "Yes",
+                pregnancy: "Safe"
+            },
+
+            "retinol": {
+                desc: "Vitamin A derivative",
+                benefits: "Anti-aging, improves texture",
+                side: "Dryness, peeling",
+                children: "No",
+                pregnancy: "Not Safe"
+            },
+
+            "aloe vera": {
+                desc: "Natural plant extract",
+                benefits: "Soothing, hydrating",
+                side: "Rare allergy",
+                children: "Yes",
+                pregnancy: "Safe"
+            }
+        };
+
+        function searchIngredient() {
+
+            let input = document.getElementById("searchBox").value.toLowerCase();
+            let resultDiv = document.getElementById("result");
+
+            if (database[input]) {
+                let item = database[input];
+
+                resultDiv.innerHTML = `
+        <div class="card">
+        <h2>${input.toUpperCase()}</h2>
+        <p><b>Description:</b> ${item.desc}</p>
+        <p><b>Benefits:</b> ${item.benefits}</p>
+        <p><b>Side Effects:</b> ${item.side}</p>
+        <p><b>Safe for Children:</b> ${item.children}</p>
+        <p><b>Safe for Pregnancy:</b> ${item.pregnancy}</p>
+        </div>
+        `;
+            }
+            else {
+                resultDiv.innerHTML = `
+        <div class="card">
+        ❌ Ingredient not found
+        </div>
+        `;
+            }
+        }
+
+    </script>
+    <title>GlowSkin – Browse Ingredients</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2fff7;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #27ae60;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .details {
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .category {
+            background: #27ae60;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin: 5px;
+        }
+    </style>
+    </head>
+
+
+    <h1>Browse Ingredients 🌿</h1>
+
+    <div class="container" id="list"></div>
+
+    <div id="details"></div>
+    <script>
+
+        // DATABASE
+        const ingredients = [
+            {
+                name: "Hyaluronic Acid",
+                desc: "Powerful moisture-binding ingredient",
+                benefits: ["Hydration"],
+                detail: "Holds 1000x its weight in water and hydrates skin deeply"
+            },
+
+            {
+                name: "Retinol",
+                desc: "Vitamin A derivative",
+                benefits: ["Anti-aging"],
+                detail: "Boosts collagen and reduces wrinkles"
+            },
+
+            {
+                name: "Vitamin C",
+                desc: "Antioxidant vitamin",
+                benefits: ["Brightening", "Anti-aging"],
+                detail: "Improves glow and protects from sun damage"
+            },
+
+            {
+                name: "Aloe Vera",
+                desc: "Plant extract",
+                benefits: ["Soothing", "Hydration"],
+                detail: "Calms irritation and hydrates skin"
+            }
+        ];
+    </script>
+
+// DISPLAY LIST
+const listDiv = document.getElementById("list");
+
+ingredients.forEach((item, index) => {
+listDiv.innerHTML += `
+<div class="card" onclick="showDetails(${index})">
+    <h3>${item.name}</h3>
+    <p>${item.desc}</p>
+</div>
+`;
+});
+
+// SHOW DETAILS
+function showDetails(i) {
+let ing = ingredients[i];
+
+let categoryHTML = "";
+ing.benefits.forEach(cat => {
+categoryHTML += `<span class="category">${cat}</span>`;
+});
+
+document.getElementById("details").innerHTML = `
+<div class="details">
+    <h2>${ing.name}</h2>
+    <p>${ing.detail}</p>
+    <h3>Benefits</h3>
+    ${categoryHTML}
+</div>
+`;
+}
+
+</script>
+<title>GlowSkin System</title>
+
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        background: #f4fff8;
+        padding: 20px;
+    }
+
+    button {
+        margin: 10px;
+        padding: 12px 20px;
+        border: none;
+        background: #27ae60;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        margin: 20px auto;
+        width: 350px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+
+    <h1>GlowSkin 🌿</h1>
+
+    <!-- STEP 1 BENEFITS -->
+    <div id="benefits">
+        <h2>Select Benefit</h2>
+
+        <button onclick="selectBenefit('Hydration')">Hydration</button>
+        <button onclick="selectBenefit('Anti-aging')">Anti-aging</button>
+        <button onclick="selectBenefit('Brightening')">Brightening</button>
+        <button onclick="selectBenefit('Soothing')">Soothing</button>
+    </div>
+
+
+    <!-- RESULT -->
+    <div id="result"></div>
+
+
+    <!-- STEP 2 CATEGORY -->
+    <div id="category" class="hidden">
+        <h2>Select Category</h2>
+
+        <button onclick="selectCategory('sensitive')">Sensitive Skin</button>
+        <button onclick="selectCategory('children')">Children</button>
+        <button onclick="selectCategory('pregnant')">Pregnant Women</button>
+    </div>
+
+
+    <!-- CONTINUE -->
+    <div id="continueBox" class="hidden">
+        <h2>Continue Browsing?</h2>
+        <button onclick="restart()">YES</button>
+        <button onclick="endSession()">NO</button>
+    </div>
+    <script>
+
+        // INGREDIENT DATABASE
+        const ingredients = [
+
+            { name: "Hyaluronic Acid", benefits: ["Hydration"], safe: ["sensitive", "children", "pregnant"], avoid: [] },
+
+            { name: "Retinol", benefits: ["Anti-aging"], safe: [], avoid: ["sensitive", "children", "pregnant"] },
+
+            { name: "Vitamin C", benefits: ["Brightening", "Anti-aging"], safe: ["children", "pregnant"], avoid: ["sensitive"] },
+
+            { name: "Aloe Vera", benefits: ["Soothing", "Hydration"], safe: ["sensitive", "children", "pregnant"], avoid: [] }
+
+        ];
+
+        let filtered = [];
+
+
+        // SELECT BENEFIT
+        function selectBenefit(type) {
+
+            filtered = ingredients.filter(i => i.benefits.includes(type));
+
+            let html = "<div class='card'><h3>Ingredients for " + type + "</h3>";
+
+            filtered.forEach(i => html += i.name + "<br>");
+
+            html += "</div>";
+
+            document.getElementById("result").innerHTML = html;
+            document.getElementById("category").classList.remove("hidden");
+        }
+
+
+        // SELECT CATEGORY
+        function selectCategory(cat) {
+
+            let safe = [];
+            let unsafe = [];
+
+            filtered.forEach(i => {
+                if (i.safe.includes(cat)) safe.push(i.name);
+                if (i.avoid.includes(cat)) unsafe.push(i.name);
+            });
+
+            let recommend = safe.length ? safe : filtered.map(i => i.name);
+
+            document.getElementById("result").innerHTML = `
+        <div class="card">
+            <h3>Safe Ingredients</h3>
+            ${safe.join("<br>") || "None"}
+        </div>
+
+        <div class="card">
+            <h3>Ingredients to Avoid</h3>
+            ${unsafe.join("<br>") || "None"}
+        </div>
+
+        <div class="card">
+            <h3>Recommended Ingredients</h3>
+            ${recommend.join("<br>")}
+        </div>
+
+        <div class="card">
+            <h3>Recommended Products</h3>
+            Moisture Cream<br>Vitamin Serum<br>Gentle Lotion
+            </div>
+`;
+
+            document.getElementById("continueBox").classList.remove("hidden");
+        }
+
+
+        // RESTART
+        function restart() {
+            location.reload();
+        }
+
+
+        // END
+        function endSession() {
+            document.body.innerHTML = "<h1>Session Ended 🌿</h1><p>Stay safe and glowing!</p>";
+        }
+
+    </script>
+
+</body>
+
+</html>
